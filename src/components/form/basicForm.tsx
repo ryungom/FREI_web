@@ -1,8 +1,8 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type { BasicForm, IFormInput } from "../../types/formInput";
-import { cn } from "../../utils/styles";
-import { supabase, FORM_TABLE } from "../../utils/supabase";
-import SendingOverlay from "./sendingOverlay";
+import type { BasicForm, IFormInput } from "@/types/formInput";
+import { cn } from "@/utils/styles";
+import { supabase, FORM_TABLE } from "@/utils/supabase";
+import SendingOverlay from "@/components/form/sendingOverlay";
 
 // alert()은 화면 갱신을 막으므로, 직전 상태 변경이 그려질 때까지 한 프레임 대기
 const waitForPaint = () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve)));

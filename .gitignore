@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# Claude Code 로컬 컨텍스트
+CLAUDE.md

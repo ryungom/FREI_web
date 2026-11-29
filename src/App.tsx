@@ -1,20 +1,18 @@
-import "./App.css";
-import BasicForm from "./components/form/basicForm";
-import { cn } from "./utils/styles";
+import "@/App.css";
+import { Route, Routes } from "react-router";
+import Home from "@/pages/home";
+import AdminPage from "@/pages/adminPage";
+import { PAGE_ROUTES } from "@/routes";
 
 function App() {
   return (
-    <main className="m-auto flex flex-col gap-4 justify-center items-center p-4 bg-gray-800 h-screen">
-      <section className="max-w-7xl w-full flex flex-col justify-center bg-white border border-amber-200 rounded-xl p-2">
-        <h1 className="text-2xl">
-          <span className={cn(`text-4xl`, `font-bold`)}>기로</span>의 페이지
-        </h1>
-      </section>
-
-      <section className="max-w-7xl w-full">
-        <BasicForm colorWhite={true} />
-      </section>
-    </main>
+    <Routes>
+      <Route index element={<Home />} />
+      <Route path="admin" element={<AdminPage />} />
+      {PAGE_ROUTES.map(({ path, Component }) => (
+        <Route key={path} path={path} element={<Component />} />
+      ))}
+    </Routes>
   );
 }
 
