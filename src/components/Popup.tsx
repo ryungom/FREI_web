@@ -16,10 +16,22 @@ export default function Popup({
   // 닫히면 열기 전 값으로 복구 (팝업이 연달아 열려도 원래 값으로 돌아감)
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const { body, documentElement } = document;
+    const prevOverflow = body.style.overflow;
+    const prevPaddingRight = body.style.paddingRight;
+
+    // 스크롤바가 사라지며 화면이 옆으로 밀리지 않도록 스크롤바 너비만큼 오른쪽 여백 보정
+    // (모바일처럼 스크롤바가 화면을 차지하지 않으면 0 → 변화 없음)
+    const scrollbarWidth = window.innerWidth - documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      const currentPadding = parseFloat(getComputedStyle(body).paddingRight);
+      body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
+    }
+    body.style.overflow = 'hidden';
+
     return () => {
-      document.body.style.overflow = prevOverflow;
+      body.style.overflow = prevOverflow;
+      body.style.paddingRight = prevPaddingRight;
     };
   }, [open]);
 
