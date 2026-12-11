@@ -44,7 +44,7 @@ create policy "public can select actor basic_data"
   on public.basic_data
   for select
   to anon, authenticated
-  using (actor_id in ('giro', 'bli', 'friend', 'teacher', 'student', 'papa', 'sun', 'young', 'coach'));
+  using (actor_id in ('giro', 'dragqueen', 'friend', 'teacher', 'student', 'papa', 'sun', 'swimmer', 'coach'));
 
 -- 관리자: 조회
 create policy "admin can select basic_data"
