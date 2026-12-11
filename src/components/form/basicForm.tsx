@@ -201,7 +201,8 @@ export default function BasicForm({ actor }: BasicFormProps) {
           onConfirm={onInstaAgree}
           onCancel={onInstaDisagree}
         >
-          <article className="flex flex-col">
+          {/* 내용이 길어지면 이 영역만 스크롤 (높이 제한이 있어야 overflow 가 동작) */}
+          <article className="flex flex-col max-h-[60vh] overflow-y-auto overscroll-contain">
             {/* event 안내문구 */}
             <div className="flex flex-col gap-5 items-center border-b border-[#ccc] pb-6">
               <span>본 이벤트는</span>

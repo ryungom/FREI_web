@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Buttons from '@/components/Buttons';
 import type { PopupProps } from '@/types/popup';
 
@@ -11,6 +12,17 @@ export default function Popup({
   onConfirm,
   onCancel,
 }: PopupProps) {
+  // 팝업이 열려 있는 동안 뒤쪽 페이지(body) 스크롤 잠금 → 팝업 내부만 스크롤
+  // 닫히면 열기 전 값으로 복구 (팝업이 연달아 열려도 원래 값으로 돌아감)
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
   if (!open) return null;
 
   return (
