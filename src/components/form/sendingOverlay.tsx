@@ -7,7 +7,11 @@ export default function SendingOverlay({ open }: SendingOverlayProps) {
   if (!open) return null;
 
   return (
-    <div role="status" aria-live="polite" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+    >
       <p className="text-white text-lg">전송중입니다</p>
     </div>
   );
