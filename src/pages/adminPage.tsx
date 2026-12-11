@@ -7,9 +7,11 @@ export default function AdminPage() {
   return (
     <AuthGate>
       <section className="flex flex-col">
-        <nav className="p-2 h-12.5 flex items-center">
-          <span className="font-extrabold text-4xl mr-2">FREI</span>
-          <span className="mt-4">ADMIN</span>
+        <nav className="w-full p-2 h-12.5 flex items-center">
+          <figure>
+            <img src="/frei_logo.png" alt="" />
+          </figure>
+
           <button
             type="button"
             onClick={() => supabase.auth.signOut()}
@@ -22,7 +24,7 @@ export default function AdminPage() {
           <menu className="bg-gray-700 text-white">
             <div className="">
               <span className="p-2 block w-full h-30px bg-gray-500">
-                드림스 컴 트루 클럽
+                [ADMIN] 드림스 컴트루 클럽
               </span>
               <ul className="ml-4 mt-2">
                 <li>- 전체 메세지 데이터 보기</li>
