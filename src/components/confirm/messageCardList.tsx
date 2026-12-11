@@ -11,7 +11,6 @@ export default function MessageCardList({
   actorName,
   actorId,
 }: MessageCardListProps) {
-  console.log('메세지확인', messages);
   if (messages.length === 0) {
     return (
       <div className="relative">
