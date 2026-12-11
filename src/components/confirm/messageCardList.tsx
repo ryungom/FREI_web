@@ -2,44 +2,58 @@ import type { IFormInput } from '@/types/formInput';
 
 interface MessageCardListProps {
   messages: IFormInput[];
+  actorId: string;
+  actorName: string;
 }
-
-const formatDate = (value?: string) =>
-  value ? new Date(value).toLocaleString('ko-KR') : '';
-
 // 메세지 카드 목록 (전달받은 순서 그대로 표시 — 최신순 정렬은 DB 함수에서 처리)
-export default function MessageCardList({ messages }: MessageCardListProps) {
+export default function MessageCardList({
+  messages,
+  actorName,
+  actorId,
+}: MessageCardListProps) {
+  console.log('메세지확인', messages);
   if (messages.length === 0) {
     return (
-      <p className="text-center text-white py-10">
-        아직 기로에게 도착한 메세지가 없다능 '-^
-      </p>
+      <div className="relative">
+        <p className="text-[#666] text-center py-10 absolute top-[50%] left-[50%] translate-x-[-50%]">
+          <span className="text-xl font-black">{actorName}</span>
+          에게 도착한 메세지가 아직 없어요 '-^
+        </p>
+        <figure className="flex justify-center">
+          <img
+            src={`/actors/${actorId}-cha.png`}
+            alt=""
+            className="max-w-75 mt-5 opacity-20"
+          />
+        </figure>
+      </div>
     );
   }
 
   return (
-    <ul className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-      {messages.map((message) => (
-        <li
-          key={message.id}
-          className="flex flex-col gap-2 rounded-xl bg-white p-4"
-        >
-          <p className="font-bold text-lg break-all">
-            {message.user_title || '제목 없음'}
-          </p>
-          <p className="whitespace-pre-wrap break-all flex-1">
-            {message.user_context}
-          </p>
-          <div className="flex justify-between items-end gap-2 text-sm text-gray-500">
-            <span className="break-all">
-              from. {message.user_name || '익명'}
+    <section>
+      <ul className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-2 px-4 ">
+        {messages.map((message) => (
+          <li
+            key={message.id}
+            className="flex flex-col gap-2 rounded-xl border border-[#ccc] p-4"
+          >
+            <span className="text-[#141F3F] font-bold pb-2 text-xl border-b border-[#ccc]">
+              {message.user_name || '익명'}
             </span>
-            <span className="whitespace-nowrap">
-              {formatDate(message.created_at)}
-            </span>
-          </div>
-        </li>
-      ))}
-    </ul>
+            <p className="mt-2 p-1 text-[#555] h-35 overflow-y-auto">
+              {message.user_context}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <figure className="flex justify-center">
+        <img
+          src={`/actors/${actorId}-cha.png`}
+          alt=""
+          className="max-w-75 mt-5"
+        />
+      </figure>
+    </section>
   );
 }
