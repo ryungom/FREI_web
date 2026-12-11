@@ -6,6 +6,29 @@
   --font-sans:
     'Pretendard', -apple-system, BlinkMacSystemFont, system-ui,
     'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* 팝업 등장 모션: animate-popup-up (아래→위 + 페이드), animate-fade-in (dimmed 배경) */
+  --animate-popup-up: popup-up 0.3s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  @keyframes popup-up {
+    from {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 textarea {

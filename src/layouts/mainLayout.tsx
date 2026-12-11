@@ -6,7 +6,8 @@ export default function MainLayout() {
   return (
     <main
       className={cn(
-        'w-full h-screen m-auto max-w-7xl',
+        //7xl이 1280px
+        'w-full h-screen m-auto max-w-5xl',
         'grid grid-rows-[60px_auto_90px]'
       )}
     >
