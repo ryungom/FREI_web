@@ -1,16 +1,13 @@
 import type { IFormInput } from "@/types/formInput";
-import { supabase } from "@/utils/supabase";
+import { supabase, FORM_TABLE } from "@/utils/supabase";
 
-// 비밀번호 오류 시 DB 함수가 던지는 에러 코드 (actor_access.sql 참고)
-const INVALID_PASSWORD_CODE = "28P01";
+// 공개 조회 시 가져오는 컬럼 (basic_data.sql 의 anon 컬럼 GRANT 와 동일하게 유지)
+const PUBLIC_COLUMNS = "id, created_at, actor_id, user_name, user_title, user_context";
 
-// 비밀번호가 맞으면 해당 배우의 메세지(최신순), 틀리면 null. 그 외 오류는 throw
-export async function fetchActorMessages(actorId: string, password: string): Promise<IFormInput[] | null> {
-  const { data, error } = await supabase.rpc("get_actor_messages", { p_actor_id: actorId, p_password: password });
+// 공개된 배우의 메세지를 최신순으로 조회 (로그인 불필요). 오류는 throw
+export async function fetchPublicActorMessages(actorId: string): Promise<IFormInput[]> {
+  const { data, error } = await supabase.from(FORM_TABLE).select(PUBLIC_COLUMNS).eq("actor_id", actorId).order("created_at", { ascending: false });
 
-  if (error) {
-    if (error.code === INVALID_PASSWORD_CODE) return null;
-    throw error;
-  }
+  if (error) throw error;
   return (data ?? []) as IFormInput[];
 }

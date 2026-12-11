@@ -27,3 +27,6 @@ dist-ssr
 
 # Claude Code 로컬 컨텍스트
 CLAUDE.md
+
+# Supabase SQL (로컬 보관, SQL Editor에서 직접 실행)
+*.sql
