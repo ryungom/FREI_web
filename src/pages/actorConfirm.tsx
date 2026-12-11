@@ -95,17 +95,30 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
       </figure>
 
       {/* 상단 타이틀 */}
-      <article
-        className={cn('max-w-7xl w-full flex justify-between items-end px-4')}
-      >
-        <h1 className="text-xl">
-          <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
-            {actor.name}
-          </span>
-          에게 남겨진 말들
-        </h1>
-        <span className="text-[#aaa]">CAST. {actor.cast}</span>
-      </article>
+      {actor.id === 'review' ? (
+        <article
+          className={cn('max-w-7xl w-full flex justify-between items-end px-4')}
+        >
+          <h1 className="text-xl">
+            <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
+              {actor.name}
+            </span>
+            에 남겨진 말들
+          </h1>
+        </article>
+      ) : (
+        <article
+          className={cn('max-w-7xl w-full flex justify-between items-end px-4')}
+        >
+          <h1 className="text-xl">
+            <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
+              {actor.name}
+            </span>
+            에게 남겨진 말들
+          </h1>
+          <span className="text-[#aaa]">CAST. {actor.cast}</span>
+        </article>
+      )}
 
       <article className="max-w-7xl w-full mb-6">
         {/* 첫 로딩 전에는 "메세지 없음" 문구가 잠깐 보이지 않도록 대기 */}

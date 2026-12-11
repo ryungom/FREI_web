@@ -16,5 +16,5 @@ export const ACTORS: Actor[] = [
   { id: 'friend', name: '친구', cast: '라이노', confirmPath: 'THMpKf' }, // 친구 확인 페이지
   { id: 'sun', name: '아들', cast: '리태', confirmPath: 'WovFtl' }, // 아들 확인 페이지
   // TODO: review 의 배역 이름(name)·CAST(cast) 미정 — 확인 페이지 없음
-  { id: 'review', name: '', cast: '' },
+  { id: 'review', name: '공연관람평', cast: '', confirmPath: 'ZAFfsQ' },
 ];

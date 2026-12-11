@@ -127,22 +127,41 @@ export default function BasicForm({ actor }: BasicFormProps) {
             <label htmlFor="user_context" className="text-[#F3ADB6]">
               *
             </label>
-            <textarea
-              maxLength={400}
-              className="h-50 border rounded-xl border-[#ccc] p-3"
-              id="user_context"
-              placeholder={`${actor.name}에게 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
-              {...register('user_context', {
-                validate: {
-                  // 공백만 입력한 경우도 빈칸으로 처리
-                  required: (v) =>
-                    (v ?? '').trim() !== '' || '메세지 내용을 입력해주세요.',
-                  banned: (v) =>
-                    !hasBannedWord(v ?? '') ||
-                    '금지 단어가 포함되어 있습니다. 내용을 수정해주세요.',
-                },
-              })}
-            />
+            {actor.id === 'review' ? (
+              <textarea
+                maxLength={400}
+                className="h-50 border rounded-xl border-[#ccc] p-3"
+                id="user_context"
+                placeholder={`공연을 보신 후 프로젝트 프레이의 '드림스 컴 트루 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
+                {...register('user_context', {
+                  validate: {
+                    // 공백만 입력한 경우도 빈칸으로 처리
+                    required: (v) =>
+                      (v ?? '').trim() !== '' || '메세지 내용을 입력해주세요.',
+                    banned: (v) =>
+                      !hasBannedWord(v ?? '') ||
+                      '금지 단어가 포함되어 있습니다. 내용을 수정해주세요.',
+                  },
+                })}
+              />
+            ) : (
+              <textarea
+                maxLength={400}
+                className="h-50 border rounded-xl border-[#ccc] p-3"
+                id="user_context"
+                placeholder={`${actor.name}에게 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
+                {...register('user_context', {
+                  validate: {
+                    // 공백만 입력한 경우도 빈칸으로 처리
+                    required: (v) =>
+                      (v ?? '').trim() !== '' || '메세지 내용을 입력해주세요.',
+                    banned: (v) =>
+                      !hasBannedWord(v ?? '') ||
+                      '금지 단어가 포함되어 있습니다. 내용을 수정해주세요.',
+                  },
+                })}
+              />
+            )}
 
             <label htmlFor="user_name" className="text-[#F3ADB6]">
               *
@@ -233,20 +252,36 @@ export default function BasicForm({ actor }: BasicFormProps) {
         onConfirm={onConfirmSend}
         onCancel={onCancelSend}
       >
-        <p className="text-center pt-2 pb-6 text-lg">
-          전송 이후에는 <br />
-          수정할 수 없습니다.
-          <br />
-          <br />
-          {actor.name}에게 메세지를
-          <br /> <span className="font-black text-2xl">전송</span>
-          할까요?
-        </p>
+        {actor.id === 'review' ? (
+          <p className="text-center pt-2 pb-6 text-lg">
+            전송 이후에는 <br />
+            수정할 수 없습니다.
+            <br /> <span className="font-black text-2xl">전송</span>
+            할까요?
+          </p>
+        ) : (
+          <p className="text-center pt-2 pb-6 text-lg">
+            전송 이후에는 <br />
+            수정할 수 없습니다.
+            <br />
+            <br />
+            {actor.name}에게 메세지를
+            <br /> <span className="font-black text-2xl">전송</span>
+            할까요?
+          </p>
+        )}
       </Popup>
 
       {/* 전송중 팝업: 버튼 없음 (onConfirm 미전달) */}
       <Popup open={sendStep === 'sending'}>
-        <p className="text-center py-6" role="status" aria-live="polite">
+        <figure className="w-full">
+          <img
+            src="/frei_logo.png"
+            alt=""
+            className="block max-w-40 m-auto animate-bounce"
+          />
+        </figure>
+        <p className="text-center pt-2 pb-6" role="status" aria-live="polite">
           전송중입니다
         </p>
       </Popup>

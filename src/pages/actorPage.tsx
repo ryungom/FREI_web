@@ -18,13 +18,26 @@ export default function ActorPage({ actor }: { actor: Actor }) {
       <article
         className={cn('max-w-7xl w-full flex justify-between items-end px-4')}
       >
-        <h1 className="text-xl">
-          <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
-            {actor.name}
-          </span>
-          에게 한마디!
-        </h1>
-        <span className="text-[#aaa]">CAST. {actor.cast}</span>
+        {actor.id === 'review' ? (
+          <>
+            <h1 className="text-xl">
+              <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
+                {actor.name}
+              </span>
+              <span>소중한 한마디</span>
+            </h1>
+          </>
+        ) : (
+          <>
+            <h1 className="text-xl">
+              <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
+                {actor.name}
+              </span>
+              에게 한마디!
+            </h1>
+            <span className="text-[#aaa]">CAST. {actor.cast}</span>
+          </>
+        )}
       </article>
 
       {/* form */}
