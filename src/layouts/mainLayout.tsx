@@ -1,18 +1,31 @@
 import { cn } from '@/utils/styles';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
 // 공통 레이아웃 (/admin 제외 모든 페이지에 적용)
 export default function MainLayout() {
   return (
     <main
       className={cn(
-        'w-full h-screen m-auto max-w-7xl bg-amber-300',
+        'w-full h-screen m-auto max-w-7xl',
         'grid grid-rows-[60px_auto_90px]'
       )}
     >
-      <header className="bg-blue-400">헤더</header>
+      <header className="m-auto">
+        <figure>
+          <Link to="/">
+            <img src="/title.png" alt="드림스 컴 트루 클럽 로고입니다." />
+          </Link>
+        </figure>
+      </header>
       <Outlet />
-      <footer className="bg-gray-500">푸터</footer>
+      <footer className="flex flex-col items-center justify-center border-t border-[#ccc]">
+        <h5 className="text-[12px] text-[#ccc] mb-[10px]">
+          PROJECT FREI ⓒ 2026. DREAMS COME TRUE CLUB
+        </h5>
+        <figure>
+          <img src="/frei_logo.png" alt="프레이 로고입니다." />
+        </figure>
+      </footer>
     </main>
   );
 }

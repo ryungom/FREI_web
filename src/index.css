@@ -1,4 +1,13 @@
 @import 'tailwindcss';
+@import '@/utils/styles/pretendard.css';
+
+/* 사이트 기본 폰트: Pretendard (font-sans 덮어쓰기 → 전체 기본 적용) */
+@theme {
+  --font-sans:
+    'Pretendard', -apple-system, BlinkMacSystemFont, system-ui,
+    'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
 textarea {
   resize: none;
 }
