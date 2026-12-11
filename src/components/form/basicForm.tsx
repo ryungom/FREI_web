@@ -6,7 +6,7 @@ import {
   type FieldErrors,
   type SubmitHandler,
 } from 'react-hook-form';
-import type { BasicForm, IFormInput } from '@/types/formInput';
+import type { BasicFormProps, IFormInput } from '@/types/formInput';
 import { cn } from '@/utils/styles';
 import { supabase, FORM_TABLE } from '@/utils/supabase';
 import Buttons from '@/components/Buttons';
@@ -23,19 +23,21 @@ const wait = (ms: number) =>
 // 전송 단계: 대기 → 확인(되묻기) → 전송중 → 완료
 type SendStep = 'idle' | 'confirm' | 'sending' | 'done';
 
-const DEFAULT_VALUES: IFormInput = {
-  actor_id: 'giro',
+// actor_id 는 페이지(배우)마다 다르므로 props 로 받아서 채움
+const getDefaultValues = (actorId: string): IFormInput => ({
+  actor_id: actorId,
   production_code: '01',
   user_name: '',
   user_title: '',
   user_context: '',
   user_sns_insta: false,
   user_sns_insta_id: '',
-};
+});
 
-export default function BasicForm() {
+export default function BasicForm({ actor }: BasicFormProps) {
   // React Compiler가 register() 결과를 메모이즈하면 reset() 후 입력란이 비워지지 않으므로 이 컴포넌트는 컴파일 제외
   'use no memo';
+  const DEFAULT_VALUES = getDefaultValues(actor.id);
   const { register, handleSubmit, reset, control, setValue } =
     useForm<IFormInput>({
       defaultValues: DEFAULT_VALUES,
@@ -129,7 +131,7 @@ export default function BasicForm() {
               maxLength={400}
               className="h-50 border rounded-xl border-[#ccc] p-3"
               id="user_context"
-              placeholder={`기로에게 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
+              placeholder={`${actor.name}에게 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
               {...register('user_context', {
                 validate: {
                   // 공백만 입력한 경우도 빈칸으로 처리
@@ -235,7 +237,7 @@ export default function BasicForm() {
           수정할 수 없습니다.
           <br />
           <br />
-          기로에게 메세지를
+          {actor.name}에게 메세지를
           <br /> <span className="font-black text-2xl">전송</span>
           할까요?
         </p>
@@ -257,7 +259,7 @@ export default function BasicForm() {
       >
         <div className="flex flex-col items-center">
           <figure>
-            <img src="/actors/giro-cha.png" alt="" />
+            <img src={`/actors/${actor.id}-cha.png`} alt="" />
           </figure>
           <p className="text-center text-lg pb-6">
             " 메세지 전송이 완료되었습니다. <br />

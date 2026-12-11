@@ -3,7 +3,7 @@
 --
 --   방문자(anon) + 로그인 사용자(authenticated) : INSERT 가능 (메세지 보내기)
 --   관리자(authenticated + app_metadata.role = 'admin') : SELECT / UPDATE / DELETE 가능
---   누구나(anon + authenticated) : actor_id = 'giro' 메세지 조회 가능 (기로 확인 페이지 공개)
+--   누구나(anon + authenticated) : 확인 페이지가 있는 배우(actor_id in (...)) 메세지 조회 가능
 --     └ anon 은 카드에 쓰는 컬럼(id, created_at, actor_id, user_name, user_title, user_context)만 조회 가능
 --       production_code, SNS 관련 컬럼은 관리자만
 --   ※ 같은 브라우저에서 관리자 로그인 상태로 폼 전송 시 authenticated 로 요청되므로
@@ -26,7 +26,8 @@ alter table public.basic_data enable row level security;
 drop policy if exists "anon can insert basic_data" on public.basic_data; -- 이전 버전 정책명
 drop policy if exists "public can insert basic_data" on public.basic_data;
 drop policy if exists "admin can select basic_data" on public.basic_data;
-drop policy if exists "public can select giro basic_data" on public.basic_data;
+drop policy if exists "public can select giro basic_data" on public.basic_data; -- 이전 버전 정책명 (giro 전용)
+drop policy if exists "public can select actor basic_data" on public.basic_data;
 drop policy if exists "admin can update basic_data" on public.basic_data;
 drop policy if exists "admin can delete basic_data" on public.basic_data;
 
@@ -37,12 +38,13 @@ create policy "public can insert basic_data"
   to anon, authenticated
   with check (true);
 
--- 누구나: 기로 메세지 조회 (공개 배우 추가 시 in ('giro', '...') 로 확장)
-create policy "public can select giro basic_data"
+-- 누구나: 확인 페이지가 있는 배우 메세지 조회
+-- src/constants/actors.ts 에서 confirmPath 가 있는 배우 id 와 같게 유지 (review 는 비공개)
+create policy "public can select actor basic_data"
   on public.basic_data
   for select
   to anon, authenticated
-  using (actor_id = 'giro');
+  using (actor_id in ('giro', 'bli', 'friend', 'teacher', 'student', 'papa', 'sun', 'young', 'coach'));
 
 -- 관리자: 조회
 create policy "admin can select basic_data"

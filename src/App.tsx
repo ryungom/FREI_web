@@ -11,8 +11,8 @@ function App() {
       {/* 공통 레이아웃을 쓰는 페이지들 (path 없는 레이아웃 라우트 → 주소에는 영향 없음) */}
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
-        {PAGE_ROUTES.map(({ path, Component }) => (
-          <Route key={path} path={path} element={<Component />} />
+        {PAGE_ROUTES.map(({ path, element }) => (
+          <Route key={path} path={path} element={element} />
         ))}
       </Route>
 

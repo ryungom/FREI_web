@@ -1,5 +1,8 @@
-export interface BasicForm {
-  colorWhite: boolean;
+import type { Actor } from '@/types/actor';
+
+// BasicForm props — 어느 배우에게 보내는 메세지인지 (actor_id, 문구, 이미지에 사용)
+export interface BasicFormProps {
+  actor: Actor;
 }
 
 export interface IFormInput {

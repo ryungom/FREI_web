@@ -1,11 +1,17 @@
 import BasicForm from '@/components/form/basicForm';
+import type { Actor } from '@/types/actor';
 import { cn } from '@/utils/styles';
 
-export default function GiroPage() {
+// 배우에게 쓰기 페이지 (공용) — /giro, /bli ... (constants/actors.ts 의 id)
+export default function ActorPage({ actor }: { actor: Actor }) {
   return (
     <section className="m-auto flex flex-col gap-4 items-center w-full h-full">
       <figure className="aspect-15/14 w-full ">
-        <img src="/actors/giro-port.jpg" alt="" className="rounded-br-[10%]" />
+        <img
+          src={`/actors/${actor.id}-port.jpg`}
+          alt=""
+          className="rounded-br-[10%]"
+        />
       </figure>
 
       {/* 상단 타이틀 */}
@@ -14,16 +20,16 @@ export default function GiroPage() {
       >
         <h1 className="text-xl">
           <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
-            기로
+            {actor.name}
           </span>
           에게 한마디!
         </h1>
-        <span className="text-[#aaa]">CAST. 맹구</span>
+        <span className="text-[#aaa]">CAST. {actor.cast}</span>
       </article>
 
       {/* form */}
       <article className="max-w-7xl w-full mb-6">
-        <BasicForm />
+        <BasicForm actor={actor} />
       </article>
     </section>
   );
