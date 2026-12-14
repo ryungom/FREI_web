@@ -13,6 +13,8 @@ import Buttons from '@/components/Buttons';
 import Checkbox from '@/components/Checkbox';
 import Popup from '@/components/Popup';
 import { hasBannedWord } from '@/utils/validation/bannedWords';
+import { isWriteClosed, WRITE_CLOSED_MESSAGE } from '@/constants/deadline';
+import { useGoBack } from '@/hooks/useGoBack';
 
 // 전송중 팝업 최소 노출 시간 (ms)
 const SENDING_MIN_MS = 2000;
@@ -43,6 +45,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
       defaultValues: DEFAULT_VALUES,
     });
   const navigate = useNavigate();
+  const goBack = useGoBack();
 
   // 인스타 아이디 수집 동의 흐름
   // 체크 → 팝업 → 확인 시 user_sns_insta = true + 아이디 입력란 활성화
@@ -84,6 +87,11 @@ export default function BasicForm({ actor }: BasicFormProps) {
 
   // 검증 통과 시 바로 보내지 않고 되묻기 팝업 표시
   const onSubmit: SubmitHandler<IFormInput> = (formData) => {
+    // 마감 시각이 지났으면 전송 막기
+    if (isWriteClosed()) {
+      setErrorMessage(WRITE_CLOSED_MESSAGE);
+      return;
+    }
     setPendingData(formData);
     setSendStep('confirm');
   };
@@ -96,6 +104,13 @@ export default function BasicForm({ actor }: BasicFormProps) {
   // Create: 폼 데이터를 Supabase 테이블에 insert
   const onConfirmSend = async () => {
     if (!pendingData) return;
+    // 되묻기 팝업을 띄워둔 사이 마감이 지난 경우도 막기
+    if (isWriteClosed()) {
+      setPendingData(null);
+      setSendStep('idle');
+      setErrorMessage(WRITE_CLOSED_MESSAGE);
+      return;
+    }
     setSendStep('sending');
 
     // insert 와 2초 대기를 동시에 → 응답이 빨라도 전송중 팝업은 최소 2초 노출
@@ -108,7 +123,12 @@ export default function BasicForm({ actor }: BasicFormProps) {
     if (error) {
       console.error('[Supabase insert error]', error);
       setSendStep('idle');
-      setErrorMessage('메세지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+      // 전송 도중 마감이 지나 서버(RLS)에서 거부된 경우 마감 안내
+      setErrorMessage(
+        isWriteClosed()
+          ? WRITE_CLOSED_MESSAGE
+          : '메세지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.'
+      );
       return;
     }
 
@@ -132,7 +152,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
                 maxLength={400}
                 className="h-50 border rounded-xl border-[#ccc] p-3"
                 id="user_context"
-                placeholder={`공연을 보신 후 프로젝트 프레이의 '드림스 컴 트루 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
+                placeholder={`공연을 보신 후 '드림스 컴 트루 클럽'에 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
                 {...register('user_context', {
                   validate: {
                     // 공백만 입력한 경우도 빈칸으로 처리
@@ -307,8 +327,15 @@ export default function BasicForm({ actor }: BasicFormProps) {
       {/* 검증 오류 / 전송 실패 팝업 */}
       <Popup
         open={errorMessage !== null}
-        confirmText="확인"
-        onConfirm={() => setErrorMessage(null)}
+        // 마감 안내는 닫기 대신 뒤로가기 버튼만
+        confirmText={
+          errorMessage === WRITE_CLOSED_MESSAGE ? '뒤로가기' : '확인'
+        }
+        onConfirm={
+          errorMessage === WRITE_CLOSED_MESSAGE
+            ? goBack
+            : () => setErrorMessage(null)
+        }
       >
         <p className="text-center py-6">{errorMessage}</p>
       </Popup>

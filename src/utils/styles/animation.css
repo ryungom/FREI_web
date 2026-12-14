@@ -1,0 +1,55 @@
+/*
+ * 커스텀 애니메이션 (Tailwind v4 방식 — https://tailwindcss.com/docs/animation)
+ *
+ * 1) @theme 안에 --animate-{이름} 을 선언하면 animate-{이름} 클래스가 자동 생성됨
+ * 2) 값은 CSS animation 단축 속성 그대로: {keyframes 이름} {속도} {가속도} {반복} {방향} {채우기}
+ *      속도      0.3s, 1s, 300ms ...
+ *      가속도    linear, ease-in, ease-out, ease-in-out, cubic-bezier(...)
+ *      반복      (생략 = 1번), 3 (3번), infinite (무한)
+ *      방향      normal, reverse, alternate (왕복)
+ *      채우기    forwards (끝난 모습 유지)
+ *    예) --animate-blink: blink 1s ease-in-out infinite alternate;
+ * 3) @keyframes 도 @theme 안에 두면 실제로 사용하는 클래스의 keyframes 만 빌드에 포함됨
+ *
+ * 클래스에서 일회성으로 바꾸고 싶으면 임의 값 사용 (공백은 _ 로):
+ *   animate-[popup-up_0.5s_ease-out]
+ *   animate-[fade-in_1s_ease-in-out_infinite]
+ */
+@theme {
+  /* 팝업 등장: 아래→위 + 페이드 (Popup.tsx 의 팝업 본체) */
+  --animate-popup-up: popup-up 0.3s ease-out;
+  /* dimmed 배경 페이드인 (Popup.tsx 의 배경) */
+  --animate-fade-in: fade-in 0.2s ease-out;
+
+  --animate-warning: warning 1.3s ease-out infinite;
+
+  @keyframes popup-up {
+    from {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* TODO: 사용하려면 --animate-warning 변수 추가 필요 (예: warning 0.5s ease-in-out 3 alternate) */
+  @keyframes warning {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

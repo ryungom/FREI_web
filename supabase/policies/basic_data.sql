@@ -32,19 +32,21 @@ drop policy if exists "admin can update basic_data" on public.basic_data;
 drop policy if exists "admin can delete basic_data" on public.basic_data;
 
 -- 방문자 / 로그인 사용자: 메세지 작성
+-- 마감: 2026-12-14 23:59:59 (한국 시간) 이후 insert 거부 (2026-12-14 추가)
+-- src/constants/deadline.ts 의 WRITE_DEADLINE 과 같게 유지
 create policy "public can insert basic_data"
   on public.basic_data
   for insert
   to anon, authenticated
-  with check (true);
+  with check (now() < timestamptz '2026-12-15 00:00:00+09');
 
 -- 누구나: 확인 페이지가 있는 배우 메세지 조회
--- src/constants/actors.ts 에서 confirmPath 가 있는 배우 id 와 같게 유지 (review 는 비공개)
+-- src/constants/actors.ts 에서 confirmPath 가 있는 배우 id 와 같게 유지 (2026-12-12 review 추가)
 create policy "public can select actor basic_data"
   on public.basic_data
   for select
   to anon, authenticated
-  using (actor_id in ('giro', 'dragqueen', 'friend', 'teacher', 'student', 'papa', 'sun', 'swimmer', 'coach'));
+  using (actor_id in ('giro', 'dragqueen', 'friend', 'teacher', 'student', 'papa', 'son', 'swimmer', 'coach', 'review'));
 
 -- 관리자: 조회
 create policy "admin can select basic_data"

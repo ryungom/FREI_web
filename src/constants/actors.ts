@@ -14,7 +14,7 @@ export const ACTORS: Actor[] = [
   { id: 'coach', name: '코치', cast: '고가을', confirmPath: 'MtgDbo' }, // 코치 확인 페이지
   { id: 'student', name: '제자', cast: '동건', confirmPath: 'VXUFKb' }, // 제자 확인 페이지
   { id: 'friend', name: '친구', cast: '라이노', confirmPath: 'THMpKf' }, // 친구 확인 페이지
-  { id: 'sun', name: '아들', cast: '리태', confirmPath: 'WovFtl' }, // 아들 확인 페이지
-  // TODO: review 의 배역 이름(name)·CAST(cast) 미정 — 확인 페이지 없음
+  { id: 'son', name: '아들', cast: '리태', confirmPath: 'WovFtl' }, // 아들 확인 페이지
+  // 공연관람평 확인 페이지 (CAST 없음)
   { id: 'review', name: '공연관람평', cast: '', confirmPath: 'ZAFfsQ' },
 ];
