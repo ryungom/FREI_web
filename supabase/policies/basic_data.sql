@@ -32,13 +32,14 @@ drop policy if exists "admin can update basic_data" on public.basic_data;
 drop policy if exists "admin can delete basic_data" on public.basic_data;
 
 -- 방문자 / 로그인 사용자: 메세지 작성
--- 마감: 2026-12-14 23:59:59 (한국 시간) 이후 insert 거부 (2026-12-14 추가)
--- src/constants/deadline.ts 의 WRITE_DEADLINE 과 같게 유지
+-- 마감은 src/constants/deadline.ts 의 WRITE_CLOSED (true/false) 로 관리 (2026-12-15)
+--   (이전: 2026-12-14 23:59:59 KST 이후 거부하는 시간 조건 → 시각이 지나 전송이 403 으로 막혀 제거)
+--   서버에서도 마감하려면 아래 with check (true) 를 with check (false) 로 바꿔 재실행
 create policy "public can insert basic_data"
   on public.basic_data
   for insert
   to anon, authenticated
-  with check (now() < timestamptz '2026-12-15 00:00:00+09');
+  with check (true);
 
 -- 누구나: 확인 페이지가 있는 배우 메세지 조회
 -- src/constants/actors.ts 에서 confirmPath 가 있는 배우 id 와 같게 유지 (2026-12-12 review 추가)

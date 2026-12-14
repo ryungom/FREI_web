@@ -2,7 +2,7 @@
 
 // 메세지 작성 마감 여부 (true: 마감 → 전송 막음 / false: 작성 가능)
 // 시간과 무관하게 이 값으로만 판단
-export const WRITE_CLOSED = false;
+export const WRITE_CLOSED = true;
 
 // 배우 쓰기 페이지 진입 시 안내 팝업 표시 여부 (true: 표시 / false: 숨김)
 // WRITE_CLOSED 가 true 면 이 값과 무관하게 종료 팝업이 항상 뜸
