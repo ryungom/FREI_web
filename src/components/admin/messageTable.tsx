@@ -2,12 +2,36 @@ import { useEffect, useState } from 'react';
 import type { IFormInput } from '@/types/formInput';
 import { supabase, FORM_TABLE } from '@/utils/supabase';
 import MessageEditModal from '@/components/admin/messageEditModal';
+import type { CsvColumn } from '@/types/csv';
+import { downloadCsv, toCsv } from '@/utils/export/csv';
 
 const formatDate = (value?: string) =>
   value ? new Date(value).toLocaleString('ko-KR') : '-';
 
 const formatSns = (enabled?: boolean, id?: string) =>
   enabled ? `O${id ? ` (${id})` : ''}` : 'X';
+
+// CSV 다운로드 컬럼 (SNS는 동의 여부와 아이디를 따로 나눔)
+const CSV_COLUMNS: CsvColumn<IFormInput>[] = [
+  { header: 'id', value: (row) => row.id },
+  { header: '작성일', value: (row) => formatDate(row.created_at) },
+  { header: 'actor_id', value: (row) => row.actor_id },
+  { header: 'production_code', value: (row) => row.production_code },
+  { header: '이름', value: (row) => row.user_name },
+  { header: '제목', value: (row) => row.user_title },
+  { header: '내용', value: (row) => row.user_context },
+  { header: '트위터 동의', value: (row) => (row.user_sns_twitter ? 'O' : 'X') },
+  { header: '트위터 아이디', value: (row) => row.user_sns_twitter_id },
+  { header: '인스타 동의', value: (row) => (row.user_sns_insta ? 'O' : 'X') },
+  { header: '인스타 아이디', value: (row) => row.user_sns_insta_id },
+];
+
+// 파일명용 현재 시각: 20261214_2359
+const fileTimestamp = () => {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+};
 
 // basic_data 전체 조회 테이블 (최신순, actor_id 검색, 체크박스 선택 삭제 / 1건 수정)
 export default function MessageTable() {
@@ -79,6 +103,18 @@ export default function MessageTable() {
     setEditingRow(null);
   };
 
+  // 선택한 행을 CSV로 다운로드 (표에 보이는 순서 그대로)
+  const onDownloadCsv = () => {
+    const selectedRows = filteredRows.filter(
+      (row) => row.id !== undefined && selectedIds.has(row.id)
+    );
+    if (selectedRows.length === 0) return;
+    downloadCsv(
+      `messages_${fileTimestamp()}.csv`,
+      toCsv(selectedRows, CSV_COLUMNS)
+    );
+  };
+
   // Delete: 선택한 행 삭제
   const onDelete = async () => {
     const ids = [...selectedIds];
@@ -144,6 +180,14 @@ export default function MessageTable() {
           className="ml-auto border rounded-md px-3 py-1 text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           선택 수정
+        </button>
+        <button
+          type="button"
+          onClick={onDownloadCsv}
+          disabled={selectedIds.size === 0 || deleting}
+          className="border rounded-md px-3 py-1 text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          CSV 다운로드 ({selectedIds.size})
         </button>
         <button
           type="button"
