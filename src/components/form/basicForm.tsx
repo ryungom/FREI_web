@@ -15,6 +15,7 @@ import Popup from '@/components/Popup';
 import { hasBannedWord } from '@/utils/validation/bannedWords';
 import { isWriteClosed, WRITE_CLOSED_MESSAGE } from '@/constants/deadline';
 import { useGoBack } from '@/hooks/useGoBack';
+import { getProductionHome } from '@/constants/productions';
 
 // 전송중 팝업 최소 노출 시간 (ms)
 const SENDING_MIN_MS = 2000;
@@ -25,10 +26,10 @@ const wait = (ms: number) =>
 // 전송 단계: 대기 → 확인(되묻기) → 전송중 → 완료
 type SendStep = 'idle' | 'confirm' | 'sending' | 'done';
 
-// actor_id 는 페이지(배우)마다 다르므로 props 로 받아서 채움
-const getDefaultValues = (actorId: string): IFormInput => ({
-  actor_id: actorId,
-  production_code: '01',
+// actor_id, production_code 는 페이지(배우)마다 다르므로 props 로 받아서 채움
+const getDefaultValues = (actor: BasicFormProps['actor']): IFormInput => ({
+  actor_id: actor.id,
+  production_code: actor.production, // 배우의 작품 코드 (01, 02 ...)
   user_name: '',
   user_title: '',
   user_context: '',
@@ -39,13 +40,14 @@ const getDefaultValues = (actorId: string): IFormInput => ({
 export default function BasicForm({ actor }: BasicFormProps) {
   // React Compiler가 register() 결과를 메모이즈하면 reset() 후 입력란이 비워지지 않으므로 이 컴포넌트는 컴파일 제외
   'use no memo';
-  const DEFAULT_VALUES = getDefaultValues(actor.id);
+  const DEFAULT_VALUES = getDefaultValues(actor);
   const { register, handleSubmit, reset, control, setValue } =
     useForm<IFormInput>({
       defaultValues: DEFAULT_VALUES,
     });
   const navigate = useNavigate();
-  const goBack = useGoBack();
+  const productionHome = getProductionHome(actor.production);
+  const goBack = useGoBack(productionHome);
 
   // 인스타 아이디 수집 동의 흐름
   // 체크 → 팝업 → 확인 시 user_sns_insta = true + 아이디 입력란 활성화
@@ -88,7 +90,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
   // 검증 통과 시 바로 보내지 않고 되묻기 팝업 표시
   const onSubmit: SubmitHandler<IFormInput> = (formData) => {
     // 마감 시각이 지났으면 전송 막기
-    if (isWriteClosed()) {
+    if (isWriteClosed(actor.production)) {
       setErrorMessage(WRITE_CLOSED_MESSAGE);
       return;
     }
@@ -105,7 +107,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
   const onConfirmSend = async () => {
     if (!pendingData) return;
     // 되묻기 팝업을 띄워둔 사이 마감이 지난 경우도 막기
-    if (isWriteClosed()) {
+    if (isWriteClosed(actor.production)) {
       setPendingData(null);
       setSendStep('idle');
       setErrorMessage(WRITE_CLOSED_MESSAGE);
@@ -125,7 +127,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
       setSendStep('idle');
       // 전송 도중 마감이 지나 서버(RLS)에서 거부된 경우 마감 안내
       setErrorMessage(
-        isWriteClosed()
+        isWriteClosed(actor.production)
           ? WRITE_CLOSED_MESSAGE
           : '메세지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.'
       );
@@ -311,7 +313,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
         open={sendStep === 'done'}
         confirmText="확인"
         // 확인 시 홈('/')으로 이동
-        onConfirm={() => navigate('/')}
+        onConfirm={() => navigate(productionHome)}
       >
         <div className="flex flex-col items-center">
           <figure>

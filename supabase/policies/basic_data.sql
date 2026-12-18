@@ -32,22 +32,27 @@ drop policy if exists "admin can update basic_data" on public.basic_data;
 drop policy if exists "admin can delete basic_data" on public.basic_data;
 
 -- 방문자 / 로그인 사용자: 메세지 작성
--- 마감은 src/constants/deadline.ts 의 WRITE_CLOSED (true/false) 로 관리 (2026-12-15)
---   (이전: 2026-12-14 23:59:59 KST 이후 거부하는 시간 조건 → 시각이 지나 전송이 403 으로 막혀 제거)
---   서버에서도 마감하려면 아래 with check (true) 를 with check (false) 로 바꿔 재실행
+-- 작품별 마감: 화면은 src/constants/productions.ts 의 writeClosed (true/false)
+--   서버에서도 막으려면 아래 목록에서 마감한 작품 코드를 빼고 재실행 (예: 01 마감 → ('02'))
+--   (2026-12-15: 시간 조건 제거 / 2026-12-18: 작품 코드 목록 방식으로 변경)
 create policy "public can insert basic_data"
   on public.basic_data
   for insert
   to anon, authenticated
-  with check (true);
+  with check (production_code in ('01', '02'));
 
 -- 누구나: 확인 페이지가 있는 배우 메세지 조회
--- src/constants/actors.ts 에서 confirmPath 가 있는 배우 id 와 같게 유지 (2026-12-12 review 추가)
+-- src/constants/actors.ts 에서 confirmPath 가 있는 배우 id 와 같게 유지 (2026-12-12 review 추가, 2026-12-18 02 작품 5명 추가)
 create policy "public can select actor basic_data"
   on public.basic_data
   for select
   to anon, authenticated
-  using (actor_id in ('giro', 'dragqueen', 'friend', 'teacher', 'student', 'papa', 'son', 'swimmer', 'coach', 'review'));
+  using (actor_id in (
+    -- 01: 드림스 컴트루 클럽
+    'giro', 'dragqueen', 'friend', 'teacher', 'student', 'papa', 'son', 'swimmer', 'coach', 'review',
+    -- 02: 주찬이 살피는 미련한 중생들
+    'summer', 'siwoo', 'juchan', 'purem', 'san'
+  ));
 
 -- 관리자: 조회
 create policy "admin can select basic_data"

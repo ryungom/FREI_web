@@ -4,6 +4,7 @@ import { supabase, FORM_TABLE } from '@/utils/supabase';
 import MessageEditModal from '@/components/admin/messageEditModal';
 import type { CsvColumn } from '@/types/csv';
 import { downloadCsv, toCsv } from '@/utils/export/csv';
+import type { ProductionCode } from '@/types/production';
 
 const formatDate = (value?: string) =>
   value ? new Date(value).toLocaleString('ko-KR') : '-';
@@ -34,7 +35,11 @@ const fileTimestamp = () => {
 };
 
 // basic_data 전체 조회 테이블 (최신순, actor_id 검색, 체크박스 선택 삭제 / 1건 수정)
-export default function MessageTable() {
+export default function MessageTable({
+  productionCode,
+}: {
+  productionCode: ProductionCode;
+}) {
   const [rows, setRows] = useState<IFormInput[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -49,6 +54,7 @@ export default function MessageTable() {
     supabase
       .from(FORM_TABLE)
       .select('*')
+      .eq('production_code', productionCode) // 선택한 작품의 메세지만
       .order('created_at', { ascending: false })
       .then(({ data, error }) => {
         if (ignore) return;
@@ -64,7 +70,7 @@ export default function MessageTable() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [productionCode]);
 
   const keyword = actorKeyword.trim().toLowerCase();
   const filteredRows = keyword
@@ -110,7 +116,7 @@ export default function MessageTable() {
     );
     if (selectedRows.length === 0) return;
     downloadCsv(
-      `messages_${fileTimestamp()}.csv`,
+      `messages_${productionCode}_${fileTimestamp()}.csv`,
       toCsv(selectedRows, CSV_COLUMNS)
     );
   };

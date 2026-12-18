@@ -1,5 +1,5 @@
 import '@/App.css';
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 import MainLayout from '@/layouts/mainLayout';
 import Home from '@/pages/home';
 import AdminPage from '@/pages/adminPage';
@@ -21,7 +21,9 @@ function App() {
         </Route>
 
         {/* 관리자 페이지는 공통 레이아웃 밖 → adminPage.tsx 자체 레이아웃만 사용 */}
-        <Route path="admin" element={<AdminPage />} />
+        {/* /admin/01, /admin/02 ... 작품별 메세지. /admin 은 01 로 이동 */}
+        <Route path="admin" element={<Navigate to="/admin/01" replace />} />
+        <Route path="admin/:production" element={<AdminPage />} />
       </Routes>
     </>
   );

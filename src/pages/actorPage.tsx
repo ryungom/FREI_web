@@ -47,7 +47,7 @@ export default function ActorPage({ actor }: { actor: Actor }) {
       </article>
 
       {/* 진입 안내 팝업 (배우 페이지마다 key로 재마운트 → 다시 열림, /admin 에서 on/off) */}
-      <DeadlineNotice />
+      <DeadlineNotice code={actor.production} />
     </section>
   );
 }
