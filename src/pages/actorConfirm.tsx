@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import MessageCardList from '@/components/confirm/messageCardList';
 import type { Actor } from '@/types/actor';
+import { getActorImageId } from '@/constants/productions';
 import type { IFormInput } from '@/types/formInput';
 import { fetchPublicActorMessages } from '@/utils/supabase/actorMessages';
 import { cn } from '@/utils/styles';
@@ -27,7 +28,7 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
   useEffect(() => {
     let ignore = false;
 
-    fetchPublicActorMessages(actor.id, 0, PAGE_SIZE - 1)
+    fetchPublicActorMessages(actor.production, actor.id, 0, PAGE_SIZE - 1)
       .then((result) => {
         if (ignore) return;
         setMessages(result);
@@ -45,7 +46,7 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
     return () => {
       ignore = true;
     };
-  }, [actor.id]);
+  }, [actor.production, actor.id]);
 
   // 다음 페이지: 감지용 요소가 화면 아래 200px 안으로 들어오면 불러옴
   // 불러온 뒤 offset 이 바뀌면 다시 등록 → 아직 화면에 보이면 한 페이지 더 (화면이 찰 때까지)
@@ -61,7 +62,12 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
         if (!entries[0].isIntersecting || fetching) return;
         fetching = true;
 
-        fetchPublicActorMessages(actor.id, offset, offset + PAGE_SIZE - 1)
+        fetchPublicActorMessages(
+          actor.production,
+          actor.id,
+          offset,
+          offset + PAGE_SIZE - 1
+        )
           .then((result) => {
             if (ignore) return;
             setMessages((prev) => appendUnique(prev, result));
@@ -82,13 +88,18 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
       ignore = true;
       observer.disconnect();
     };
-  }, [actor.id, initialized, hasMore, offset]);
+  }, [actor.production, actor.id, initialized, hasMore, offset]);
 
   return (
-    <section className="m-auto flex flex-col gap-4 items-center w-full h-full">
-      <figure className="aspect-15/14 w-full ">
+    <section className="m-auto flex flex-col gap-4 items-center max-w-5xl w-full h-full">
+      <figure
+        className={cn(
+          actor.production === '02' ? `aspect-square` : `aspect-15/14`,
+          `w-full max-w-5xl`
+        )}
+      >
         <img
-          src={`/actors/${actor.id}-port.jpg`}
+          src={`/actors/${getActorImageId(actor)}-port.jpg`}
           alt=""
           className="rounded-br-[10%]"
         />
@@ -103,30 +114,37 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
             <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
               {actor.name}
             </span>
-            에 남겨진 말들
+            {actor.production === '02' ? (
+              <span className="text-white">에 남겨진 말들</span>
+            ) : (
+              <span>에 남겨진 말들</span>
+            )}
           </h1>
         </article>
       ) : (
-        <article
-          className={cn('max-w-7xl w-full flex justify-between items-end px-4')}
-        >
+        <article className={cn('w-full flex justify-between items-end px-4')}>
           <h1 className="text-xl">
             <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
               {actor.name}
             </span>
-            에게 남겨진 말들
+            {actor.production === '02' ? (
+              <span className="text-white">에게 남겨진 말들</span>
+            ) : (
+              <span>에게 남겨진 말들</span>
+            )}
           </h1>
           <span className="text-[#aaa]">CAST. {actor.cast}</span>
         </article>
       )}
 
-      <article className="max-w-7xl w-full mb-6">
+      <article className="w-full mb-6">
         {/* 첫 로딩 전에는 "메세지 없음" 문구가 잠깐 보이지 않도록 대기 */}
         {initialized && (
           <MessageCardList
             messages={messages}
-            actorId={actor.id}
+            actorId={getActorImageId(actor)}
             actorName={actor.name}
+            actorProduction={actor.production}
           />
         )}
 

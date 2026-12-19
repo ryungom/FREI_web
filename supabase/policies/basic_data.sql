@@ -14,7 +14,8 @@ revoke all on table public.basic_data from anon, authenticated;
 grant insert on table public.basic_data to anon, authenticated;
 grant select, update, delete on table public.basic_data to authenticated;
 -- 공개 조회용: anon 은 일부 컬럼만 (컬럼 단위 GRANT)
-grant select (id, created_at, actor_id, user_name, user_title, user_context) on table public.basic_data to anon;
+--   production_code: 작품별로 같은 actor_id(예: review)를 구분해 조회하기 위해 추가 (2026-12-19)
+grant select (id, created_at, actor_id, production_code, user_name, user_title, user_context) on table public.basic_data to anon;
 
 -- id 가 시퀀스(serial) 기반일 때 필요 (identity 컬럼이면 없어도 무방)
 grant usage on all sequences in schema public to anon, authenticated;

@@ -15,7 +15,11 @@ import Popup from '@/components/Popup';
 import { hasBannedWord } from '@/utils/validation/bannedWords';
 import { isWriteClosed, WRITE_CLOSED_MESSAGE } from '@/constants/deadline';
 import { useGoBack } from '@/hooks/useGoBack';
-import { getProductionHome } from '@/constants/productions';
+import {
+  getProductionHome,
+  PRODUCTIONS,
+  getActorImageId,
+} from '@/constants/productions';
 
 // 전송중 팝업 최소 노출 시간 (ms)
 const SENDING_MIN_MS = 2000;
@@ -154,7 +158,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
                 maxLength={400}
                 className="h-50 border rounded-xl border-[#ccc] p-3"
                 id="user_context"
-                placeholder={`공연을 보신 후 '드림스 컴 트루 클럽'에 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
+                placeholder={`공연을 보신 후 '${PRODUCTIONS[actor.production].title}'에 하고싶은 말씀을 남겨주세요. 혐오발언 및 부적절한 단어, 배우들에게 상처를 주는 문장들은 관리자에 의해 삭제될 수 있습니다.`}
                 {...register('user_context', {
                   validate: {
                     // 공백만 입력한 경우도 빈칸으로 처리
@@ -202,25 +206,29 @@ export default function BasicForm({ actor }: BasicFormProps) {
         </div>
 
         {/* 인스타 아이디: 동의(팝업 확인) 후에만 입력 가능 */}
-        <div className="w-full bg-[#141F3F] px-3 py-5 flex flex-col items-center my-15">
-          <Checkbox
-            id="user_sns_insta"
-            className="col-start-2 mb-2 text-white"
-            label="SNS(인스타그램) 후기 이벤트 참여여부"
-            checked={instaAgreed}
-            onChange={onInstaCheck}
-          />
-          <input
-            type="text"
-            id="user_sns_insta_id"
-            placeholder="인스타그램 아이디를 입력해주세요"
-            className={cn(
-              `col-start-2 border rounded-xl border-[#ccc] p-3 min-w-[300px]`,
-              `bg-white disabled:bg-gray-700`
-            )}
-            {...register('user_sns_insta_id', { disabled: !instaAgreed })}
-          />
-        </div>
+        {actor.production === '02' ? (
+          <div className="py-5"></div>
+        ) : (
+          <div className="w-full bg-[#141F3F] px-3 py-5 flex flex-col items-center my-15">
+            <Checkbox
+              id="user_sns_insta"
+              className="col-start-2 mb-2 text-white"
+              label="SNS(인스타그램) 후기 이벤트 참여여부"
+              checked={instaAgreed}
+              onChange={onInstaCheck}
+            />
+            <input
+              type="text"
+              id="user_sns_insta_id"
+              placeholder="인스타그램 아이디를 입력해주세요"
+              className={cn(
+                `col-start-2 border rounded-xl border-[#ccc] p-3 min-w-[300px]`,
+                `bg-white disabled:bg-gray-700`
+              )}
+              {...register('user_sns_insta_id', { disabled: !instaAgreed })}
+            />
+          </div>
+        )}
 
         <div className="flex gap-5 justify-center">
           <Buttons
@@ -232,6 +240,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
           <Buttons
             type="submit"
             text="전송"
+            className="border border-white"
             disabled={sendStep === 'sending'}
           />
         </div>
@@ -317,7 +326,7 @@ export default function BasicForm({ actor }: BasicFormProps) {
       >
         <div className="flex flex-col items-center">
           <figure>
-            <img src={`/actors/${actor.id}-cha.png`} alt="" />
+            <img src={`/actors/${getActorImageId(actor)}-cha.png`} alt="" />
           </figure>
           <p className="text-center text-lg pb-6">
             " 메세지 전송이 완료되었습니다. <br />

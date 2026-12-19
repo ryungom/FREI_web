@@ -1,31 +1,39 @@
 import BasicForm from '@/components/form/basicForm';
 import DeadlineNotice from '@/components/deadlineNotice';
 import type { Actor } from '@/types/actor';
+import { getActorImageId } from '@/constants/productions';
 import { cn } from '@/utils/styles';
 
 // 배우에게 쓰기 페이지 (공용) — /giro, /bli ... (constants/actors.ts 의 id)
 export default function ActorPage({ actor }: { actor: Actor }) {
   return (
-    <section className="m-auto flex flex-col gap-4 items-center w-full h-full">
-      <figure className="aspect-15/14 w-full ">
+    <section className="m-auto flex flex-col gap-4 items-center max-w-5xl w-full h-full">
+      <figure
+        className={cn(
+          actor.production === '02' ? `aspect-square` : `aspect-15/14`,
+          `w-full max-w-5xl`
+        )}
+      >
         <img
-          src={`/actors/${actor.id}-port.jpg`}
+          src={`/actors/${getActorImageId(actor)}-port.jpg`}
           alt=""
           className="rounded-br-[10%]"
         />
       </figure>
 
       {/* 상단 타이틀 */}
-      <article
-        className={cn('max-w-7xl w-full flex justify-between items-end px-4')}
-      >
+      <article className={cn('w-full flex justify-between items-end px-4')}>
         {actor.id === 'review' ? (
           <>
             <h1 className="text-xl">
               <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
                 {actor.name}
               </span>
-              <span>소중한 한마디</span>
+              {actor.production === '02' ? (
+                <span className="text-white">소중한 한마디</span>
+              ) : (
+                <span>소중한 한마디</span>
+              )}
             </h1>
           </>
         ) : (
@@ -34,7 +42,11 @@ export default function ActorPage({ actor }: { actor: Actor }) {
               <span className={cn(`text-4xl font-black text-[#F3ADB6] mr-1`)}>
                 {actor.name}
               </span>
-              에게 한마디!
+              {actor.production === '02' ? (
+                <span className="text-white">에게 한마디!</span>
+              ) : (
+                <span>에게 한마디!</span>
+              )}
             </h1>
             <span className="text-[#aaa]">CAST. {actor.cast}</span>
           </>
@@ -42,7 +54,7 @@ export default function ActorPage({ actor }: { actor: Actor }) {
       </article>
 
       {/* form */}
-      <article className="max-w-7xl w-full mb-6">
+      <article className="w-full mb-6 px-1">
         <BasicForm actor={actor} />
       </article>
 

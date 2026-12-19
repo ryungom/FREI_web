@@ -8,6 +8,7 @@ export const PRODUCTIONS: Record<ProductionCode, Production> = {
   '01': {
     code: '01',
     title: '드림스 컴트루 클럽',
+    engTit: 'DREAMS COME TRUE CLUB',
     basePath: '',
     writeClosed: true,
     noticeEnabled: false,
@@ -17,6 +18,7 @@ export const PRODUCTIONS: Record<ProductionCode, Production> = {
   '02': {
     code: '02',
     title: '주찬이 살피는 미련한 중생들',
+    engTit: 'J.S.M.S',
     basePath: '/02',
     writeClosed: false,
     noticeEnabled: false,
@@ -40,3 +42,11 @@ export const getProductionLogo = (code: ProductionCode) =>
 // 배우 쓰기 페이지 주소 (01: /giro, 02: /02/summer)
 export const getWritePath = (actor: Actor) =>
   `${PRODUCTIONS[actor.production].basePath}/${actor.id}`;
+
+// 배우 이미지 파일명 앞부분 (public/actors/{이 값}-port.jpg, -cha.png)
+//   01 작품은 id 그대로 (review → review-port.jpg)
+//   01 외 작품의 review 는 작품 코드를 붙여 구분 (02 review → review-02-port.jpg)
+export const getActorImageId = (actor: Actor) =>
+  actor.id === 'review' && actor.production !== '01'
+    ? `review-${actor.production}`
+    : actor.id;

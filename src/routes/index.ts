@@ -32,14 +32,21 @@ export const PAGE_ROUTES: PageRoute[] = [
   ...ACTORS.map((actor) => ({
     path: getWritePath(actor).replace(/^\//, ''),
     // key: 배우 페이지 간 이동 시 같은 컴포넌트가 재사용되어 입력값이 남지 않도록 새로 마운트
-    element: createElement(ActorPage, { actor, key: actor.id }),
+    // (작품이 달라도 id 가 같을 수 있어 작품 코드까지 포함 — 예: 01-review, 02-review)
+    element: createElement(ActorPage, {
+      actor,
+      key: `${actor.production}-${actor.id}`,
+    }),
   })),
   ...ACTORS.flatMap((actor) =>
     actor.confirmPath
       ? [
           {
             path: actor.confirmPath,
-            element: createElement(ActorConfirm, { actor, key: actor.id }),
+            element: createElement(ActorConfirm, {
+              actor,
+              key: `${actor.production}-${actor.id}`,
+            }),
           },
         ]
       : []

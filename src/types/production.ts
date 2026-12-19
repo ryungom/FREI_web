@@ -6,6 +6,7 @@ export interface Production {
   code: ProductionCode;
   title: string; // 작품명 (관리자 메뉴, 안내 팝업 문구)
   // 쓰기 페이지 주소 앞부분 + 작품 홈 주소 ('' 이면 홈은 '/', 쓰기 페이지는 /{id})
+  engTit: string;
   basePath: string;
   // ── 직접 수정 후 다시 배포해야 반영되는 스위치 ──
   writeClosed: boolean; // true: 마감 → 전송 막음 + 진입 시 종료 팝업

@@ -4,12 +4,14 @@ interface MessageCardListProps {
   messages: IFormInput[];
   actorId: string;
   actorName: string;
+  actorProduction: string;
 }
 // 메세지 카드 목록 (전달받은 순서 그대로 표시 — 최신순 정렬은 DB 함수에서 처리)
 export default function MessageCardList({
   messages,
   actorName,
   actorId,
+  actorProduction,
 }: MessageCardListProps) {
   if (messages.length === 0) {
     return (
@@ -37,12 +39,25 @@ export default function MessageCardList({
             key={message.id}
             className="flex flex-col gap-2 rounded-xl border border-[#ccc] p-4"
           >
-            <span className="text-[#141F3F] font-bold pb-2 text-xl border-b border-[#ccc]">
-              {message.user_name || '익명'}
-            </span>
-            <p className="mt-2 p-1 text-[#555] h-35 overflow-y-auto">
-              {message.user_context}
-            </p>
+            {actorProduction === '02' ? (
+              <>
+                <span className="text-white font-bold pb-2 text-xl border-b border-[#ccc]">
+                  {message.user_name || '익명'}
+                </span>
+                <p className="mt-2 p-1 text-[#aaa] h-35 overflow-y-auto">
+                  {message.user_context}
+                </p>
+              </>
+            ) : (
+              <>
+                <span className="text-[#141F3F] font-bold pb-2 text-xl border-b border-[#ccc]">
+                  {message.user_name || '익명'}
+                </span>
+                <p className="mt-2 p-1 text-[#555] h-35 overflow-y-auto">
+                  {message.user_context}
+                </p>
+              </>
+            )}
           </li>
         ))}
       </ul>
