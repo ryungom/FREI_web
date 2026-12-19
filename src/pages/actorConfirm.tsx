@@ -137,7 +137,7 @@ export default function ActorConfirm({ actor }: { actor: Actor }) {
         </article>
       )}
 
-      <article className="w-full mb-6">
+      <article className="min-h-30 w-full mb-6">
         {/* 첫 로딩 전에는 "메세지 없음" 문구가 잠깐 보이지 않도록 대기 */}
         {initialized && (
           <MessageCardList
