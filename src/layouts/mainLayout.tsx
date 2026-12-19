@@ -21,7 +21,7 @@ export default function MainLayout() {
         // 60px은 안내문구가 없을경우
         'grid grid-rows-[80px_auto_90px]',
         // 'grid grid-rows-[100px_auto_90px]'
-        production === '02' ? 'bg-[#1a2227]' : 'bg-white'
+        production === '02' ? 'bg-[#30302e]' : 'bg-white'
       )}
     >
       <header className="m-auto flex flex-col items-center gap-2">
