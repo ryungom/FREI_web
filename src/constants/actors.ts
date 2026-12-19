@@ -85,27 +85,6 @@ export const ACTORS: Actor[] = [
   // TODO: name(배역), cast(배우 이름) 입력
   {
     production: '02',
-    id: 'summer',
-    name: '썸머',
-    cast: '썸머',
-    confirmPath: 'BQkLDW',
-  }, // summer 확인 페이지
-  {
-    production: '02',
-    id: 'siwoo',
-    name: '시우',
-    cast: '시우',
-    confirmPath: 'eqlVIZ',
-  }, // siwoo 확인 페이지
-  {
-    production: '02',
-    id: 'juchan',
-    name: '주찬',
-    cast: '주찬',
-    confirmPath: 'ZMdpLH',
-  }, // juchan 확인 페이지
-  {
-    production: '02',
     id: 'purem',
     name: '푸름',
     cast: '푸름',
@@ -118,6 +97,28 @@ export const ACTORS: Actor[] = [
     cast: '이산',
     confirmPath: 'VaqhtE',
   }, // san 확인 페이지
+  {
+    production: '02',
+    id: 'juchan',
+    name: '주찬',
+    cast: '주찬',
+    confirmPath: 'ZMdpLH',
+  }, // juchan 확인 페이지
+  {
+    production: '02',
+    id: 'summer',
+    name: '썸머',
+    cast: '썸머',
+    confirmPath: 'BQkLDW',
+  }, // summer 확인 페이지
+  {
+    production: '02',
+    id: 'siwoo',
+    name: '시우',
+    cast: '시우',
+    confirmPath: 'eqlVIZ',
+  }, // siwoo 확인 페이지
+
   {
     production: '02',
     id: 'review',
