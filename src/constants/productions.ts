@@ -20,7 +20,7 @@ export const PRODUCTIONS: Record<ProductionCode, Production> = {
     title: '주찬이 살피는 미련한 중생들',
     engTit: 'J.S.M.S',
     basePath: '/02',
-    writeClosed: false,
+    writeClosed: true,
     noticeEnabled: false,
     deadlineLabel: '', // TODO: 마감 일시 정해지면 입력 (예: '1월 31일 23시 59분')
   },
